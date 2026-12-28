@@ -17,7 +17,7 @@ This edition adds shot direction and continuity controls, character and costume 
 
 ## Quick start
 
-Install **uv (Python 3.12+)** and **Node.js 20+ with npm**. Install **FFmpeg** and make it available on `PATH` for frame extraction, editing, and export.
+Install **uv (Python 3.12+)** and **Node.js 22.12+ with npm**. Install **FFmpeg** and make it available on `PATH` for frame extraction, editing, and export.
 
 ```bash
 git clone https://github.com/oraui/Oradeck-ShortDrama.git
@@ -57,7 +57,7 @@ The backend uses FastAPI. The frontend in `web/` uses Vue 3, TypeScript, and Vit
 
 ```bash
 uv sync --frozen --dev
-uv run pytest --no-cov test/test_services/test_storyboard_speech_timing.py
+uv run pytest --no-cov test/test_api/test_diagnostics.py
 npm --prefix web ci
 npm --prefix web test
 npm --prefix web run build

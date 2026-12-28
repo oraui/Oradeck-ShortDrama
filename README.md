@@ -17,7 +17,7 @@ OraDeck ShortDrama 是基于 NovelVids 的独立维护版。它把小说或剧�
 
 ## 快速开始
 
-准备 **uv（Python 3.12+）**、**Node.js 20+ 和 npm**。要使用抽帧、剪辑和合成导出，请安装 **FFmpeg** 并加入 `PATH`。
+准备 **uv（Python 3.12+）**、**Node.js 22.12+ 和 npm**。要使用抽帧、剪辑和合成导出，请安装 **FFmpeg** 并加入 `PATH`。
 
 ```bash
 git clone https://github.com/oraui/Oradeck-ShortDrama.git
@@ -74,7 +74,7 @@ docker compose ps
 
 ```bash
 uv sync --frozen --dev
-uv run pytest --no-cov test/test_services/test_storyboard_speech_timing.py
+uv run pytest --no-cov test/test_api/test_diagnostics.py
 npm --prefix web ci
 npm --prefix web test
 npm --prefix web run build
