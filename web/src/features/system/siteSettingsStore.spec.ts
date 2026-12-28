@@ -62,7 +62,7 @@ describe('siteSettingsStore', () => {
     expect(document.documentElement.dataset.customPageTitle).toBeUndefined()
     expect(document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.getAttribute('href')).toBe('/favicon.ico')
     setLocale('zh')
-    expect(document.title).toBe('猫影短剧 | Cat Shadow Studio')
+    expect(document.title).toBe('OraDeck | AI 短剧创作工作台')
   })
 
   it('hydrates cached branding synchronously when the module is loaded', async () => {

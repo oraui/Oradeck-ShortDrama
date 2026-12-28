@@ -200,7 +200,7 @@ def cat_api_base_url(base_url: str) -> str:
     if not parts.hostname or parts.username or parts.password or parts.query or parts.fragment or not (
         parts.scheme == "https" or parts.scheme == "http" and parts.hostname in {"localhost", "127.0.0.1", "::1"}
     ):
-        raise VideoProviderError("本地猫影的平台地址无效")
+        raise VideoProviderError("本地 OraDeck的平台地址无效")
     return cat_api_root(base_url)
 
 

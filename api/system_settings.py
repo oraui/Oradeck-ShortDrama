@@ -106,7 +106,7 @@ async def preview_email_template(payload: EmailTemplatePreviewIn):
             event=payload.event,
             subject=payload.subject,
             html_body=payload.html,
-            site_name=str(raw.get("site_name") or "猫影短剧"),
+            site_name=str(raw.get("site_name") or "OraDeck"),
             contact_info=str(raw.get("contact_info") or "官方客服"),
         )
     )

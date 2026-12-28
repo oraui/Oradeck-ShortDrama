@@ -5,11 +5,11 @@
 - 默认模型：volc.seedasr.sauc.duration（优先通过同步后的 capabilities.streaming / capabilities.ws_path 动态发现）
 - 按单次会话实际有效音频时长计费，不再重复轮询 /api/v3/auc/bigmodel。
 
-协议说明（前端 <-> 猫影后端 WebSocket）：
+协议说明（前端 <-> OraDeck后端 WebSocket）：
 - 前端发送：
   - 二进制帧：16kHz / 16-bit signed LE / 单声道 PCM 音频分片
   - 文本帧 JSON：{"type": "stop"} 表示说完结束；{"type": "cancel"} 表示取消
-- 猫影后端推送 JSON：
+- OraDeck后端推送 JSON：
   - {"type": "ready", "request_id": "..."}
   - {"type": "partial", "text": "..."}
   - {"type": "polishing", "raw_text": "..."}

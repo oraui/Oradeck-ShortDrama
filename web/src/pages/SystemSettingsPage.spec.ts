@@ -18,13 +18,13 @@ describe('SystemSettingsPage 6-tab Cat API-style system configuration', () => {
       code: 0,
       message: 'ok',
       data: {
-        site_name: '猫影短剧',
-        site_short_name: '猫影',
-        site_subtitle: 'NOVEL STUDIO',
-        page_title: '猫影短剧 | AI 短剧创作工作台',
+        site_name: 'OraDeck',
+        site_short_name: 'OraDeck',
+        site_subtitle: 'SHORT DRAMA STUDIO',
+        page_title: 'OraDeck | AI 短剧创作工作台',
         site_url: 'http://localhost:3000',
         api_endpoint: 'http://localhost:9000',
-        contact_info: '客服 QQ：864399407',
+        contact_info: '',
         prompt_language: 'zh',
         login_agreement_enabled: true,
         login_agreement_mode: 'checkbox',
@@ -71,7 +71,7 @@ describe('SystemSettingsPage 6-tab Cat API-style system configuration', () => {
           online: true,
           summary: '工作台 2.2.0，包含本次合并的功能与修复。',
           summary_en: 'Studio 2.2.0',
-          html_url: 'https://github.com/Anning01/novelvids/releases/tag/v2.2.0',
+          html_url: 'https://github.com/oraui/Oradeck-ShortDrama/releases/tag/v2.2.0',
         },
         updater: null,
       },
@@ -93,7 +93,7 @@ describe('SystemSettingsPage 6-tab Cat API-style system configuration', () => {
             is_custom: false,
             updated_at: '',
             preview: {
-              subject: '【猫影短剧】验证码：682941',
+              subject: '【OraDeck】验证码：682941',
               html: '<div><h1>682941</h1></div>',
             },
           },
@@ -122,12 +122,12 @@ describe('SystemSettingsPage 6-tab Cat API-style system configuration', () => {
             category: '认证安全',
             description: '发送注册验证码',
             placeholders: ['site_name', 'verification_code', 'expires_in_minutes'],
-            subject: '【猫影】新主题 {{verification_code}}',
+            subject: '【OraDeck】新主题 {{verification_code}}',
             html: '<div><h1>{{verification_code}}</h1></div>',
             is_custom: true,
             updated_at: '2026-12-13 15:30:00',
             preview: {
-              subject: '【猫影】新主题 682941',
+              subject: '【OraDeck】新主题 682941',
               html: '<div><h1>682941</h1></div>',
             },
           },
@@ -171,7 +171,7 @@ describe('SystemSettingsPage 6-tab Cat API-style system configuration', () => {
 
     // Switch to Email tab -> verify masked SMTP password dots & live iframe preview
     await wrapper.get('[data-test="sys-tab-email"]').trigger('click')
-    expect(wrapper.text()).toContain('【猫影短剧】验证码：682941')
+    expect(wrapper.text()).toContain('【OraDeck】验证码：682941')
     await wrapper.get('[data-test="save-email-template"]').trigger('click')
     await flushPromises()
     expect(saveTplSpy).toHaveBeenCalledOnce()

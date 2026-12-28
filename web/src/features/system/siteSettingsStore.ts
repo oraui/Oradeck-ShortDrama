@@ -2,7 +2,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { API_BASE } from '@/api'
 import type { PublicSystemSettings } from '@/types'
 
-export const SITE_SETTINGS_CACHE_KEY = 'novelvids_public_site_settings'
+export const SITE_SETTINGS_CACHE_KEY = 'oradeck_public_site_settings'
 export const DEFAULT_ASSISTANT_LOGO = '/logo.png'
 
 export function readCachedSiteSettings(): PublicSystemSettings | null {

@@ -1,6 +1,6 @@
 ---
 name: novelvids-story
-description: 猫影故事分析。读取已确认的世界观、人物、故事规则与章节记忆，核对故事连续性。
+description: OraDeck故事分析。读取已确认的世界观、人物、故事规则与章节记忆，核对故事连续性。
 license: MIT
 ---
 

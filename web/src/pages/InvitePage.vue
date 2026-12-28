@@ -12,8 +12,8 @@ import type { InviteItem } from '@/types'
 const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
-const inviteLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '/studio-logo.webp')
-const inviteBrandName = computed(() => siteSettings.data?.site_short_name?.trim() || tr('猫影'))
+const inviteLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '/brand/oradeck-mark.png')
+const inviteBrandName = computed(() => siteSettings.data?.site_short_name?.trim() || tr('OraDeck'))
 
 const token = String(route.params.token || '')
 const invite = ref<InviteItem | null>(null)

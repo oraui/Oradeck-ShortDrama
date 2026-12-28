@@ -32,7 +32,7 @@ CAUSES = {
     "invalid_expiry": "平台上传票据有效期无效",
     "invalid_headers": "平台上传票据的请求头无效",
     "file_io": "文件读写失败", "invalid": "数据无效", "http": "请求失败",
-    "insufficient_balance": "猫影平台账户余额不足，充值或恢复可用余额后再重试。",
+    "insufficient_balance": "OraDeck平台账户余额不足，充值或恢复可用余额后再重试。",
 }
 TRANSIENT = {"connect_timeout", "read_timeout", "write_timeout", "pool_timeout", "connect", "interrupted", "dns"}
 

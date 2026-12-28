@@ -244,12 +244,12 @@ def _sanitize_device_label(raw: str | None, clean_return_to: str = "") -> str:
     if clean_return_to:
         netloc = urlsplit(clean_return_to).netloc.strip()
         if netloc:
-            return f"猫影工作台 ({netloc})"[:80]
+            return f"OraDeck 工作台 ({netloc})"[:80]
     try:
         host = (socket.gethostname() or "").strip()
     except OSError:
         host = ""
-    return f"猫影工作台 ({host})"[:80] if host else "猫影工作台"
+    return f"OraDeck 工作台 ({host})"[:80] if host else "OraDeck 工作台"
 
 
 async def platform_connection_status() -> dict:

@@ -224,9 +224,9 @@ function waitPlatformAuthPollTick(ms: number, runId: number): Promise<boolean> {
 }
 
 function buildPlatformAuthDeviceLabel(): string {
-  if (typeof window === 'undefined') return '猫影工作台'
+  if (typeof window === 'undefined') return 'OraDeck 工作台'
   const host = (window.location.host || '').trim()
-  return host ? `猫影工作台 (${host})`.slice(0, 80) : '猫影工作台'
+  return host ? `OraDeck 工作台 (${host})`.slice(0, 80) : 'OraDeck 工作台'
 }
 
 function ensureCatStudioEntryClient(rawUrl: string): string {
@@ -589,7 +589,7 @@ const imageProtocolOptions = computed(() => {
     { value: 'openai_compatible', label: tr('OpenAI 兼容（GPT Image / 中转服务）') },
     { value: 'openrouter_compatible', label: tr('OpenRouter 兼容（/images）') },
     { value: 'volcengine_ark', label: tr('火山方舟 Seedream') },
-    { value: 'novelvids', label: tr('猫影开放平台') },
+    { value: 'novelvids', label: tr('模型开放平台') },
   ]
   return allowed ? allowed.flatMap(value => options.filter(option => option.value === value)) : options
 })
@@ -756,7 +756,7 @@ function taskLabel(value: number) {
 }
 
 function protocolLabel(value: string) {
-  if (value === 'novelvids') return tr('猫影开放平台')
+  if (value === 'novelvids') return tr('模型开放平台')
   if (value === 'wenew_erasure') return 'WeNew'
   if (value === 'volcengine_mediakit') return 'AI MediaKit'
   if (value === 'guangying') return tr('光影')
@@ -1460,7 +1460,7 @@ onUnmounted(() => {
                 </button>
               </div>
             </div>
-            <p id="studio-platform-key-help" class="platform-connection-help">{{ tr('在 Cat API「API Keys」创建用于「猫影工作台」的全平台通用密钥并粘贴至此处。') }}
+            <p id="studio-platform-key-help" class="platform-connection-help">{{ tr('在 Cat API「API Keys」创建用于「OraDeck 工作台」的全平台通用密钥并粘贴至此处。') }}
               <a v-if="platformKeyManagementUrl" :href="platformKeyManagementUrl" target="_blank" rel="noopener noreferrer" class="platform-connection-link">{{ tr('前往获取 API Key') }}<span aria-hidden="true">↗</span></a>
             </p>
             <p v-if="platformError" class="platform-connection-error" role="alert">{{ platformError }}</p>

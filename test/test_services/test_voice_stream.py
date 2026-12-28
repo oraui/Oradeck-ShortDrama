@@ -74,7 +74,7 @@ def test_voice_polish_messages_contains_system_rules_and_user_transcript():
     msgs = voice_polish_messages("把那个第一镜头的分件，不对，分镜调暗一点")
     assert len(msgs) == 2
     assert msgs[0]["role"] == "system"
-    assert "猫影" in msgs[0]["content"]
+    assert "OraDeck" in msgs[0]["content"]
     assert "分禁" in msgs[0]["content"]
     assert "改口" in msgs[0]["content"]
     assert msgs[1] == {"role": "user", "content": "把那个第一镜头的分件，不对，分镜调暗一点"}

@@ -108,9 +108,10 @@ const effectiveOAuthProviders = computed(() =>
 
 const canRegister = computed(() => auth.provider === 'password' && effectiveRegistrationEnabled.value)
 const isRegistration = computed(() => !isResetMode.value && canRegister.value && route.path === '/register')
-const brandLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '/studio-logo.webp')
-const brandTitleText = computed(() => siteSettings.data?.site_name?.trim() || tr('猫影短剧'))
-const brandWordmarkText = computed(() => (siteSettings.data?.site_subtitle?.trim() || 'NOVELVIDS').toUpperCase())
+const brandLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '')
+const brandTitleText = computed(() => siteSettings.data?.site_name?.trim() || tr('OraDeck'))
+const brandWordmarkText = computed(() => (siteSettings.data?.site_subtitle?.trim() || 'SHORT DRAMA STUDIO').toUpperCase())
+const customBrand = computed(() => Boolean(brandLogoUrl.value || brandTitleText.value !== 'OraDeck'))
 const contactInfoText = computed(() => siteSettings.data?.contact_info?.trim() || '')
 const icpBeianText = computed(() => siteSettings.data?.icp_beian?.trim() || '')
 const enabledOAuthList = computed(() => {
@@ -130,7 +131,7 @@ const cardHeading = computed(() => {
 })
 
 const cardSubheading = computed(() => {
-  if (auth.provider !== 'password') return tr('使用器灵账号进入猫影')
+  if (auth.provider !== 'password') return tr('使用器灵账号进入OraDeck')
   if (isResetMode.value) return tr('通过绑定邮箱验证身份并设置新密码。')
   return tr(isRegistration.value ? '让你的第一个故事，从这里开始。' : '登录后继续创作')
 })
@@ -470,14 +471,17 @@ async function qilingAuthenticated(session: LoginResult) {
 
     <div class="cinematic-login__layout">
       <div class="cinematic-login__statement">
-        <h1 class="cinematic-login__brand">
-          <img :src="brandLogoUrl" alt="" width="72" height="72" />
+        <h1 v-if="customBrand" class="cinematic-login__brand">
+          <img :src="brandLogoUrl || '/brand/oradeck-mark.png'" alt="" width="72" height="72" />
           <span class="cinematic-login__brand-name">
             <span class="cinematic-login__brand-title">{{ brandTitleText }}</span>
             <span class="cinematic-login__wordmark" role="img" :aria-label="brandWordmarkText">
               <span v-for="(letter, index) in brandWordmarkText" :key="index" aria-hidden="true">{{ letter }}</span>
             </span>
           </span>
+        </h1>
+        <h1 v-else class="cinematic-login__brand oradeck-login-brand">
+          <img class="oradeck-login-wordmark" src="/brand/oradeck-dark.png" alt="OraDeck" width="500" height="118" />
         </h1>
         <svg class="cinematic-login__arc" viewBox="0 0 410 11" preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -750,6 +754,13 @@ async function qilingAuthenticated(session: LoginResult) {
   object-fit: contain;
 }
 .cinematic-login__brand-name { display: inline-grid; grid-template-columns: minmax(0, 1fr); justify-self: start; min-width: 0; }
+.cinematic-login__brand.oradeck-login-brand { display: block; }
+.cinematic-login__brand.oradeck-login-brand .oradeck-login-wordmark {
+  width: min(280px, 100%);
+  aspect-ratio: 500 / 118;
+  border-radius: 0;
+  background: transparent;
+}
 .cinematic-login__brand-title { white-space: nowrap; letter-spacing: 0; }
 .cinematic-login__wordmark {
   display: flex;

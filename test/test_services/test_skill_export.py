@@ -28,7 +28,7 @@ def test_stage_exports_without_application_files(tmp_path, name):
     assert f"name: {package.name}\n" in entry
     metadata = package / "agents/openai.yaml"
     assert metadata.read_bytes() == (source.parent / "agents/openai.yaml").read_bytes()
-    title = re.search(r'^description: (猫影[^。\n]+)。', entry, re.MULTILINE)[1]
+    title = re.search(r'^description: (OraDeck[^。\n]+)。', entry, re.MULTILINE)[1]
     assert f'  display_name: "{title}"' in metadata.read_text().splitlines()
     assert (package / "LICENSE").read_bytes() == (ROOT.parents[1] / "LICENSE").read_bytes()
     pending, visited = [(source, package / 'SKILL.md')], set()

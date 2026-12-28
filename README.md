@@ -1,10 +1,13 @@
 # OraDeck ShortDrama
 
-[English](README.en.md) · [上游 NovelVids（猫影短剧）](https://github.com/Anning01/novelvids) · [MIT 许可证](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="web/public/brand/oradeck-dark.png">
+  <img src="web/public/brand/oradeck-light.png" width="280" alt="OraDeck">
+</picture>
 
-OraDeck ShortDrama 是基于 NovelVids 的独立维护版。它把小说或剧本整理、角色与场景设定、故事板、AI 生图与生视频、剪辑导出串在同一个工作台里。
+[下载 ZIP](https://github.com/oraui/Oradeck-ShortDrama/archive/refs/heads/main.zip) · [English](README.en.md) · [MIT 许可证](LICENSE)
 
-![短剧创作工作台](docs/images/screenshots/home.jpg)
+OraDeck 是面向短剧创作者的 AI 工作台，支持从小说、剧本和参考素材起步，完成分集、资产设定、分镜设计、图像与视频生成、剪辑和导出。
 
 ## 功能
 
@@ -13,7 +16,7 @@ OraDeck ShortDrama 是基于 NovelVids 的独立维护版。它把小说或剧�
 - **制作分镜与视频**。在故事板或无限画布里检查人物站位、镜头和参考素材，生成图片与视频片段。
 - **编辑和导出**。使用多轨时间线编排视频、配音、音乐与字幕。重制、精修和多语种译制功能取决于所配置的服务。
 
-这个维护版补充了分镜镜头设计、前后镜衔接、角色与服装参考、台词时长处理，以及部分视频任务的提交和恢复诊断。不同模型和平台能提供的功能，以各自配置和能力为准。
+工作台提供分镜镜头设计、前后镜衔接、角色与服装参考、台词时长处理，以及部分视频任务的提交和恢复诊断。不同模型和平台能提供的功能，以各自配置和能力为准。
 
 ## 快速开始
 
@@ -35,7 +38,7 @@ cd Oradeck-ShortDrama
 
 ### 创建第一个项目
 
-1. 打开 **模型配置**，连接自己的模型服务，或按界面提示授权连接 CatAPI。为要使用的文本、图像或视频能力选择可用模型。
+1. 打开 **模型配置**，连接自己的模型服务。为要使用的文本、图像或视频能力选择可用模型。
 2. 打开 **短剧制作 → 小说原文**，上传文件或粘贴文本，然后创建项目。
 3. 检查分集、角色与场景，制作故事板。确认人物、台词和参考素材后生成片段，再在剪辑器中合成导出。
 
@@ -62,6 +65,8 @@ docker compose ps
 
 更新前备份 `data/`、`media/`、`.env`。Git 克隆版可以用 `git pull --ff-only` 更新源码，再用启动脚本重启。若 `web/package-lock.json` 有变更，在 `web/` 运行 `npm ci` 后重启。Docker 版更新后再次执行 `docker compose up -d --build`。
 
+ZIP 用户可下载新版、解压到新目录，再恢复备份的数据和配置。公开仓库通过 `main` 发布源码快照，使用 Git 或 ZIP 更新。
+
 - **打不开工作台**。确认后端和前端启动窗口均在运行，检查 `3000` 和 `9000` 端口是否被占用。
 - **模型不可用**。在模型配置页检查平台授权、模型类型、额度和测试连接结果。
 - **视频导出失败**。确认 `ffmpeg -version` 和 `ffprobe -version` 能正常运行。
@@ -82,8 +87,6 @@ npm --prefix web run build
 
 反馈此维护版的问题时，请提供系统版本、启动方式、仓库提交版本、复现步骤和脱敏日志。[提交 Issue](https://github.com/oraui/Oradeck-ShortDrama/issues/new)
 
-## 上游与许可
+## 许可证
 
-本项目基于 Anning01 与 NovelVids 贡献者维护的 [NovelVids](https://github.com/Anning01/novelvids)。本仓库 `main` 随维护者验证后的源码快照更新，上游原版的教程与演示见 [NovelVids README](https://github.com/Anning01/novelvids#readme)。
-
-项目使用 [MIT License](LICENSE)。第三方组件、字体、素材与模型服务的适用条款见 [NOTICE.md](NOTICE.md)。请使用有权处理和发布的小说、角色、声音、音乐与视频素材。
+项目使用 [MIT License](LICENSE)。原始版权和第三方声明见 [NOTICE.md](NOTICE.md)。请使用有权处理和发布的小说、角色、声音、音乐与视频素材。

@@ -519,7 +519,7 @@ def test_parse_strict_json_parts_ignores_leading_responses_commentary_message():
     from services.creation_agent.strict_text import parse_strict_json_parts, _JsonCreativeStreamProjector
 
     parts = [
-        TextPart('我会按你提供的"猫影剧本改编"方法分场，保留原文线索。'),
+        TextPart('我会按你提供的"OraDeck剧本改编"方法分场，保留原文线索。'),
         TextPart(json.dumps({'screenplay': '1-1 停云别墅 内 日\n△ 键盘声密集响起。'}, ensure_ascii=False)),
     ]
     parsed = parse_strict_json_parts(parts)

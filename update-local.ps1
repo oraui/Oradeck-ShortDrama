@@ -80,7 +80,7 @@ try {
     Invoke-Checked -Program $python -Arguments @($maintenance, 'backup')
     $backupReady = $true
     if ($dirty -and $hasUpdates) {
-        $stashMessage = '猫影工作台更新前自动保存 ' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+        $stashMessage = 'OraDeck 工作台更新前自动保存 ' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
         Invoke-Checked -Program 'git' -Arguments @('stash', 'push', '--include-untracked', '--message', $stashMessage)
         $savedChanges = (& git rev-parse 'refs/stash').Trim()
         if ($LASTEXITCODE -ne 0 -or !$savedChanges) { throw '无法确认本地修改备份，更新已停止。' }

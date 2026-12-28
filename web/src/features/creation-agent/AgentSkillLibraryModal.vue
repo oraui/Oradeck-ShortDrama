@@ -326,7 +326,7 @@ onBeforeUnmount(() => {
                   </div>
 
                   <div class="agent-skill-card__meta">
-                    <span>{{ skill.builtin ? tr('猫影官方') : tr('我的技能') }}</span>
+                    <span>{{ skill.builtin ? tr('内置技能') : tr('我的技能') }}</span>
                     <template v-if="skill.version_label">
                       <span aria-hidden="true">·</span>
                       <span>{{ skill.version_label }}</span>

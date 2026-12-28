@@ -843,7 +843,7 @@ onBeforeUnmount(() => { cancelTransfers(); stopErasurePolling(); stopDubbingPoll
     <AppPageHeader
       :title="auth.deploymentRole === 'platform' ? tr('作品迁移') : tr('我的项目')"
       :subtitle="editable && auth.deploymentRole === 'platform'
-        ? tr('下载作品包后，在本地猫影的项目列表中选择「导入作品」。')
+        ? tr('下载作品包后，在本地 OraDeck的项目列表中选择「导入作品」。')
         : tr('集中管理短剧剧集、视频重制、单次创作与去水印成片，支持卡片与表格双视图切换。')"
     >
       <template v-if="auth.deploymentRole === 'studio'" #actions>

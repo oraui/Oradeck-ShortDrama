@@ -21,6 +21,8 @@ import {
   Languages,
   Layers,
   LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
   Receipt,
   RefreshCcw,
   Settings,
@@ -135,12 +137,23 @@ const currentNavMeta = computed<{ group: string; title: string }>(() => {
   }
   const aMatch = adminItems.value.find(item => item.active())
   if (aMatch) return { group: tr('管理'), title: aMatch.label }
-  return { group: '', title: siteSettings.data?.site_name || tr('猫影短剧') }
+  return { group: '', title: siteSettings.data?.site_name || tr('OraDeck') }
 })
 
-const brandLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '/studio-logo.webp')
-const brandTitle = computed(() => siteSettings.data?.site_short_name?.trim() || tr('猫影'))
-const brandSubtitle = computed(() => platform.value ? tr('开放平台') : (siteSettings.data?.site_subtitle?.trim() || 'NOVEL STUDIO'))
+const brandLogoUrl = computed(() => siteSettings.data?.site_logo?.trim() || '')
+const brandTitle = computed(() => siteSettings.data?.site_short_name?.trim() || tr('OraDeck'))
+const brandSubtitle = computed(() => platform.value ? tr('开放平台') : (siteSettings.data?.site_subtitle?.trim() || 'SHORT DRAMA STUDIO'))
+const customBrand = computed(() => Boolean(brandLogoUrl.value || brandTitle.value !== 'OraDeck'))
+const brandWordmark = computed(() => resolvedTheme.value === 'dark' ? '/brand/oradeck-dark.png' : '/brand/oradeck-light.png')
+const sidebarStorageKey = 'oradeck_sidebar_collapsed'
+const sidebarCollapsed = ref(false)
+try { sidebarCollapsed.value = localStorage.getItem(sidebarStorageKey) === 'true' } catch { /* Storage may be unavailable. */ }
+const sidebarToggleLabel = computed(() => sidebarCollapsed.value ? tr('展开侧边栏') : tr('收起侧边栏'))
+
+function toggleSidebar() {
+  sidebarCollapsed.value = !sidebarCollapsed.value
+  try { localStorage.setItem(sidebarStorageKey, String(sidebarCollapsed.value)) } catch { /* Keep the current session preference. */ }
+}
 
 const userLabel = computed(() => auth.user?.nickname || auth.user?.username || '')
 const avatarText = computed(() => Array.from(userLabel.value)[0]?.toUpperCase() || '?')
@@ -247,29 +260,38 @@ function handleTeamSwitch(teamId: string) {
       <StudioReleaseBanner v-if="!platform && !isFullscreen" />
       <div class="app-shell" :class="{ 'is-workflow-surface': isWorkflowSurface }">
         <!-- Left Sidebar: Dedicated 100% to Brand, Team & Growing Navigation Routes -->
-        <aside v-if="!isFullscreen" class="app-sidebar">
-          <RouterLink to="/" class="app-brand" :aria-label="tr('猫影首页')">
-            <img :src="brandLogoUrl" alt="" />
-            <span>
-              <strong>{{ brandTitle }}</strong>
-              <small>{{ brandSubtitle }}</small>
-            </span>
+        <aside v-if="!isFullscreen" id="app-sidebar" class="app-sidebar" :class="{ 'app-sidebar--compact': sidebarCollapsed }">
+          <RouterLink to="/" class="app-brand" :aria-label="`${brandTitle} · ${tr('首页')}`">
+            <template v-if="customBrand">
+              <img :src="brandLogoUrl || '/brand/oradeck-mark.png'" alt="" />
+              <span>
+                <strong>{{ brandTitle }}</strong>
+                <small>{{ brandSubtitle }}</small>
+              </span>
+            </template>
+            <template v-else>
+              <img class="oradeck-brand-wordmark" :src="brandWordmark" alt="" width="500" height="118" />
+              <img class="oradeck-brand-mark" src="/brand/oradeck-mark.png" alt="" width="128" height="128" />
+            </template>
           </RouterLink>
           <AppSelect
             v-if="auth.enabled === true && auth.isLoggedIn && auth.activeMemberships.length"
             class="app-team-selector"
-            menu-width="trigger"
+            :menu-width="sidebarCollapsed ? 176 : 'trigger'"
             density="compact"
             :model-value="String(auth.activeTeamId ?? '')"
             :options="teamOptions"
             :ariaLabel="tr('切换团队')"
             @update:model-value="handleTeamSwitch"
-          />
+          >
+            <template #leading><Users class="oradeck-team-icon" :size="16" aria-hidden="true" /></template>
+          </AppSelect>
           <div
             v-else-if="auth.enabled === true && auth.isLoggedIn && auth.isSuperAdmin"
             class="app-team-selector app-team-selector--super"
           >
-            {{ tr('平台管理员 · 全部团队') }}
+            <Users class="oradeck-team-icon" :size="16" aria-hidden="true" />
+            <span>{{ tr('平台管理员 · 全部团队') }}</span>
           </div>
 
           <nav :aria-label="tr('主导航')">
@@ -278,6 +300,7 @@ function handleTeamSwitch(teamId: string) {
                 v-for="item in platformItems"
                 :key="item.path"
                 :to="item.path"
+                :aria-label="item.label"
                 class="app-nav-item"
                 :class="{ 'is-active': route.path === item.path }"
               >
@@ -349,6 +372,18 @@ function handleTeamSwitch(teamId: string) {
         <div class="app-main" :class="{ 'is-fullscreen': isFullscreen }">
           <header v-if="!isFullscreen" class="app-topbar" :aria-label="tr('顶部工具栏')">
             <div class="app-topbar__left">
+              <button
+                type="button"
+                class="oradeck-sidebar-toggle"
+                :aria-label="sidebarToggleLabel"
+                :aria-expanded="!sidebarCollapsed"
+                :title="sidebarToggleLabel"
+                aria-controls="app-sidebar"
+                @click="toggleSidebar"
+              >
+                <PanelLeftOpen v-if="sidebarCollapsed" :size="17" aria-hidden="true" />
+                <PanelLeftClose v-else :size="17" aria-hidden="true" />
+              </button>
               <template v-if="currentNavMeta.group">
                 <span class="app-topbar__crumb-group">{{ currentNavMeta.group }}</span>
                 <ChevronRight :size="13" class="app-topbar__crumb-sep" aria-hidden="true" />
@@ -496,6 +531,47 @@ function handleTeamSwitch(teamId: string) {
 <style scoped>
 .studio-frame { display: flex; height: 100%; flex-direction: column; }
 .studio-frame > .app-shell { flex: 1; min-height: 0; }
+
+.app-sidebar .app-brand :is(.oradeck-brand-wordmark, .oradeck-brand-mark) {
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
+}
+.app-sidebar .app-brand .oradeck-brand-wordmark { display: block; width: 126px; }
+.app-sidebar .app-brand .oradeck-brand-mark { display: none; width: 34px; }
+.oradeck-team-icon { display: none; }
+.oradeck-sidebar-toggle {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-right: 4px;
+  border-radius: 8px;
+  color: var(--app-text-secondary);
+  background: transparent;
+  cursor: pointer;
+}
+.oradeck-sidebar-toggle:hover { background: var(--app-surface-hover); }
+.oradeck-sidebar-toggle:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; }
+.app-sidebar--compact { width: 68px; }
+.app-sidebar--compact .app-brand { justify-content: center; padding-inline: 0; }
+.app-sidebar--compact .app-brand .oradeck-brand-wordmark { display: none; }
+.app-sidebar--compact .app-brand .oradeck-brand-mark { display: block; }
+.app-sidebar--compact .app-brand span,
+.app-sidebar--compact .app-nav-group h2,
+.app-sidebar--compact .app-nav-item span,
+.app-sidebar--compact .app-team-selector--super span,
+.app-sidebar--compact .app-team-selector :deep(.app-select__value) { display: none; }
+.app-sidebar--compact .app-nav-item { justify-content: center; padding-inline: 0; }
+.app-sidebar--compact .oradeck-team-icon { display: block; }
+.app-sidebar--compact .app-team-selector--super { display: grid; place-items: center; }
+@media (max-width: 720px) {
+  .oradeck-sidebar-toggle, .app-sidebar .app-brand .oradeck-brand-wordmark { display: none; }
+  .app-sidebar .app-brand .oradeck-brand-mark { display: block; }
+}
 
 .app-main {
   display: flex;

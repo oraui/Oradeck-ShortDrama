@@ -32,7 +32,7 @@ sha256sum docker-compose.yml | cut -d" " -f1 > "$state/compose.sha256"
 install -m 700 scripts/update/agent.py "$state/agent.py"
 cat > /etc/systemd/system/novelvids-update.service <<EOF
 [Unit]
-Description=NovelVids Docker Compose updater
+Description=OraDeck Docker Compose updater
 After=docker.service
 [Service]
 ExecStart=/usr/bin/python3 $state/agent.py $root

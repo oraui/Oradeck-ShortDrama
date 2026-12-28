@@ -1,4 +1,4 @@
-"""Keep one verified NovelVids rollback bundle; preview unless --apply is given."""
+"""Keep one verified OraDeck rollback bundle; preview unless --apply is given."""
 from __future__ import annotations
 
 import argparse

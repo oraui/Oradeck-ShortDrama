@@ -9,7 +9,7 @@ _RELEASE_FILE = ROOT / "release.json"
 LOCAL = json.loads(_RELEASE_FILE.read_text(encoding="utf-8"))
 _LOCAL_MTIME = _RELEASE_FILE.stat().st_mtime
 TAG = re.compile(r"v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})")
-REPO = "Anning01/novelvids"
+REPO = "oraui/Oradeck-ShortDrama"
 
 
 def refresh_local_release() -> dict:

@@ -338,12 +338,12 @@ async def test_cat_connect_handshake_statuses_headers_and_defaults_autobinding(m
         s1 = (
             await client.post(
                 "/api/config/studio-platform/authorize/start",
-                json={"return_to": "http://localhost:3000/#/models", "device_label": "猫影工作台 (localhost:3000)"},
+                json={"return_to": "http://localhost:3000/#/models", "device_label": "OraDeck 工作台 (localhost:3000)"},
             )
         ).json()["data"]
         assert init_bodies[-1] == {
             "client": "maoying",
-            "device_label": "猫影工作台 (localhost:3000)",
+            "device_label": "OraDeck 工作台 (localhost:3000)",
             "return_to": "http://localhost:3000/#/models",
         }
         assert seen_headers["/v1/cat/studio-handshake/init"]["x-cat-client"] == "maoying"

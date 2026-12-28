@@ -85,7 +85,7 @@ async def test_upload_diagnostics_survive_handled_video_failure(monkeypatch, tmp
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("platform_message, expected, cause, reason", [
-    ("Insufficient account balance", "猫影平台账户余额不足", "insufficient_balance", "insufficient_credit"),
+    ("Insufficient account balance", "OraDeck平台账户余额不足", "insufficient_balance", "insufficient_credit"),
     ("private detail", "HTTP 403", "http", "media_upload"),
 ])
 async def test_ticket_403_exposes_only_known_balance_failure(

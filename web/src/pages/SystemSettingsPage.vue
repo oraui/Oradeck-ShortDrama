@@ -70,15 +70,15 @@ const clearedSecrets = ref<Set<string>>(new Set())
 
 const form = ref({
   // 1. General
-  site_name: '猫影短剧',
-  site_short_name: '猫影',
-  site_subtitle: 'NOVEL STUDIO',
-  page_title: '猫影短剧 | AI 短剧创作工作台',
+  site_name: 'OraDeck',
+  site_short_name: 'OraDeck',
+  site_subtitle: 'SHORT DRAMA STUDIO',
+  page_title: 'OraDeck | AI 短剧创作工作台',
   site_url: 'http://localhost:3000',
   api_endpoint: 'http://localhost:9000',
   site_logo: '',
   prompt_language: 'zh',
-  contact_info: '客服 QQ：864399407',
+  contact_info: '',
   doc_url: '',
   icp_beian: '',
 
@@ -126,7 +126,7 @@ const form = ref({
   smtp_encryption: 'ssl',
   smtp_username: '',
   smtp_password: '',
-  smtp_from_name: '猫影短剧',
+  smtp_from_name: 'OraDeck',
   smtp_from_email: '',
 
   // 5. Payment
@@ -628,28 +628,28 @@ onMounted(() => {
           <header class="sys-card__header">
             <div>
               <h2>{{ tr('站点品牌与基础信息') }}</h2>
-              <p>{{ tr('自定义猫影工作台的名称、浏览器标题、站点端点地址与侧边栏标识。') }}</p>
+              <p>{{ tr('自定义OraDeck 工作台的名称、浏览器标题、站点端点地址与侧边栏标识。') }}</p>
             </div>
           </header>
 
           <div class="sys-grid-2">
             <label class="sys-field">
               <span>{{ tr('站点完整名称') }}</span>
-              <input v-model="form.site_name" type="text" name="site-name" placeholder="猫影短剧" />
+              <input v-model="form.site_name" type="text" name="site-name" placeholder="OraDeck" />
               <small>{{ tr('展示在登录页主标题、邮件落款与协议页抬头。') }}</small>
             </label>
             <label class="sys-field">
               <span>{{ tr('侧边栏短名称') }}</span>
-              <input v-model="form.site_short_name" type="text" placeholder="猫影" />
+              <input v-model="form.site_short_name" type="text" placeholder="OraDeck" />
               <small>{{ tr('展示在工作台左上角 Logo 右侧。') }}</small>
             </label>
             <label class="sys-field">
               <span>{{ tr('站点副标题') }}</span>
-              <input v-model="form.site_subtitle" type="text" placeholder="NOVEL STUDIO" />
+              <input v-model="form.site_subtitle" type="text" placeholder="SHORT DRAMA STUDIO" />
             </label>
             <label class="sys-field">
               <span>{{ tr('浏览器页面标题（Title）') }}</span>
-              <input v-model="form.page_title" type="text" placeholder="猫影短剧 | AI 短剧创作工作台" />
+              <input v-model="form.page_title" type="text" placeholder="OraDeck | AI 短剧创作工作台" />
             </label>
             <label class="sys-field">
               <span>{{ tr('前端公开访问地址') }}</span>
@@ -665,13 +665,13 @@ onMounted(() => {
 
           <div class="sys-logo-editor">
             <div class="sys-logo-preview">
-              <img :src="form.site_logo || '/studio-logo.webp'" alt="Site Logo" />
+              <img :src="form.site_logo || '/brand/oradeck-mark.png'" alt="Site Logo" />
             </div>
             <div class="sys-logo-controls">
               <strong>{{ tr('站点 Logo 与浏览器图标') }}</strong>
               <p>{{ tr('支持上传 PNG / JPG / WEBP / SVG（不超过 500KB），或直接粘贴图片 URL 地址。') }}</p>
               <div class="sys-logo-inputs">
-                <input v-model="form.site_logo" type="text" :placeholder="tr('留空使用默认猫影 Logo，或粘贴 https:// / data:image/...')" />
+                <input v-model="form.site_logo" type="text" :placeholder="tr('留空使用默认OraDeck Logo，或粘贴 https:// / data:image/...')" />
                 <label class="sys-upload-btn">
                   <Upload :size="14" />
                   <span>{{ tr('上传图片') }}</span>
@@ -696,7 +696,7 @@ onMounted(() => {
           <div class="sys-grid-2">
             <label class="sys-field">
               <span>{{ tr('客服联系方式') }}</span>
-              <input v-model="form.contact_info" type="text" placeholder="客服微信 / QQ：864399407" />
+              <input v-model="form.contact_info" type="text" placeholder="客服邮箱或联系方式" />
             </label>
             <div class="sys-field">
               <span>{{ tr('默认界面与提示词语言') }}</span>
@@ -1202,7 +1202,7 @@ onMounted(() => {
             </div>
             <label class="sys-field">
               <span>{{ tr('发件人显示名称') }}</span>
-              <input v-model="form.smtp_from_name" type="text" placeholder="猫影短剧" />
+              <input v-model="form.smtp_from_name" type="text" placeholder="OraDeck" />
             </label>
             <label class="sys-field is-span-3">
               <span>{{ tr('发件人邮箱地址（From Email）') }}</span>
@@ -1865,7 +1865,7 @@ onMounted(() => {
                 </p>
                 <div class="sys-version-links">
                   <a
-                    :href="releaseStatusData.latest.html_url || 'https://github.com/Anning01/novelvids/releases'"
+                    :href="releaseStatusData.latest.html_url || 'https://github.com/oraui/Oradeck-ShortDrama/releases'"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="sys-inline-link"
@@ -1898,7 +1898,7 @@ onMounted(() => {
                 <div v-else class="sys-version-source-hint">
                   <p>{{ tr('当前环境为本地 / Git 源码模式（或未启用主机容器更新服务），请通过 Git 拉取最新提交完成代码更新。') }}</p>
                   <a
-                    href="https://github.com/Anning01/novelvids#在线升级"
+                    href="https://github.com/oraui/Oradeck-ShortDrama#readme"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="sys-inline-link"

@@ -57,7 +57,7 @@ export function setLocale(value: AppLocale): void {
   locale.value = value
   document.documentElement.lang = value === 'zh' ? 'zh-CN' : 'en'
   const customTitle = document.documentElement.dataset.customPageTitle?.trim()
-  document.title = customTitle || (value === 'zh' ? '猫影短剧 | Cat Shadow Studio' : 'NovelVids | Short drama studio')
+  document.title = customTitle || (value === 'zh' ? 'OraDeck | AI 短剧创作工作台' : 'OraDeck | Short drama studio')
   try { localStorage.setItem(LOCALE_CACHE_KEY, value) } catch { /* Storage may be disabled. */ }
 }
 let revision = 0

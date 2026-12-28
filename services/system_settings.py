@@ -188,7 +188,7 @@ OFFICIAL_EMAIL_TEMPLATES: dict[str, dict[str, Any]] = {
         "subject": "【{{site_name}}】充值到账通知（¥{{amount}}）",
         "placeholders": ["site_name", "recipient_name", "amount", "balance", "order_no", "paid_at", "contact_info"],
         "sample": {
-            "recipient_name": "猫影工作室",
+            "recipient_name": "OraDeck 工作室",
             "amount": "100.00",
             "balance": "887.02",
             "order_no": "NV20261213151001",
@@ -238,7 +238,7 @@ def default_login_agreements() -> list[dict[str, str]]:
             "title": "用户服务协议",
             "content_md": (
                 "# 用户服务协议\n\n"
-                "欢迎使用猫影短剧创作工作台。使用本平台提供的剧本拆解、角色设定、AI 生图、异步视频、画质增强与语音合成服务前，请仔细阅读本协议。\n\n"
+                "欢迎使用OraDeck 创作工作台。使用本平台提供的剧本拆解、角色设定、AI 生图、异步视频、画质增强与语音合成服务前，请仔细阅读本协议。\n\n"
                 "1. **合规创作**：用户不得利用平台生成违法违规、侵害他人肖像权/著作权或违反公序良俗的内容。\n"
                 "2. **计费与结算**：各项 AI 能力按页面公示的单价（按 Token、按张、按秒或按条）实时扣减团队余额；已提交上游并成功产出的任务不支持无理由退费。\n"
                 "3. **知识产权与资产安全**：您上传的原著剧本与生成的项目成片归您及所属团队所有，平台仅在提供服务所必需的范围内存储与处理。"
@@ -285,15 +285,15 @@ def _read_key_or_path(inline_val: str, path_val: str) -> str:
 def default_system_settings() -> dict[str, Any]:
     return {
         # 1. 通用与品牌设置
-        "site_name": settings.APP_NAME or "猫影短剧",
-        "site_short_name": "猫影",
-        "site_subtitle": "NOVEL STUDIO",
-        "page_title": "猫影短剧 | AI 短剧创作工作台",
+        "site_name": settings.APP_NAME or "OraDeck",
+        "site_short_name": "OraDeck",
+        "site_subtitle": "SHORT DRAMA STUDIO",
+        "page_title": "OraDeck | AI 短剧创作工作台",
         "site_url": "http://localhost:3000",
         "api_endpoint": "http://localhost:9000",
         "site_logo": "",
         "prompt_language": "zh",
-        "contact_info": "客服 QQ：864399407",
+        "contact_info": "",
         "doc_url": "",
         "icp_beian": "",
 
@@ -344,7 +344,7 @@ def default_system_settings() -> dict[str, Any]:
         "smtp_encryption": "ssl",  # "ssl" | "starttls" | "none"
         "smtp_username": "",
         "smtp_password": "",
-        "smtp_from_name": "猫影短剧",
+        "smtp_from_name": "OraDeck",
         "smtp_from_email": "",
 
         # 5. 支付配置 (微信支付 + 支付宝支付)
@@ -457,8 +457,18 @@ async def load_raw_system_settings() -> dict[str, Any]:
     has_explicit_sys_lang = False
     if row and isinstance(row.value, dict):
         has_explicit_sys_lang = row.value.get("prompt_language") in ("zh", "en")
+        # Keep custom branding while replacing the former bundled defaults in existing databases.
+        former_name = "\u732b\u5f71\u77ed\u5267"
+        former_brand = {
+            "site_name": former_name,
+            "site_short_name": "\u732b\u5f71",
+            "site_subtitle": "NOVEL " "STUDIO",
+            "page_title": f"{former_name} | AI 短剧创作工作台",
+            "smtp_from_name": former_name,
+            "contact_info": "客服 QQ：" + "864399407",
+        }
         for k, v in row.value.items():
-            if k in base and v is not None:
+            if k in base and v is not None and v != former_brand.get(k):
                 base[k] = v
     if not has_explicit_sys_lang and general and general.prompt_language in ("zh", "en"):
         base["prompt_language"] = general.prompt_language
@@ -506,10 +516,10 @@ async def get_public_system_settings() -> dict[str, Any]:
             enabled_payment_methods.append("alipay")
 
     return {
-        "site_name": str(raw.get("site_name") or "猫影短剧"),
-        "site_short_name": str(raw.get("site_short_name") or "猫影"),
-        "site_subtitle": str(raw.get("site_subtitle") or "NOVEL STUDIO"),
-        "page_title": str(raw.get("page_title") or "猫影短剧 | AI 短剧创作工作台"),
+        "site_name": str(raw.get("site_name") or "OraDeck"),
+        "site_short_name": str(raw.get("site_short_name") or "OraDeck"),
+        "site_subtitle": str(raw.get("site_subtitle") or "SHORT DRAMA STUDIO"),
+        "page_title": str(raw.get("page_title") or "OraDeck | AI 短剧创作工作台"),
         "site_url": str(raw.get("site_url") or ""),
         "api_endpoint": str(raw.get("api_endpoint") or ""),
         "site_logo": str(raw.get("site_logo") or ""),
@@ -759,7 +769,7 @@ async def render_custom_legal_html(doc_id: str) -> str | None:
     matched = next((item for item in docs if isinstance(item, dict) and item.get("id") == doc_id), None)
     if not matched:
         return None
-    site_name = html.escape(str(raw.get("site_name") or "猫影短剧"))
+    site_name = html.escape(str(raw.get("site_name") or "OraDeck"))
     title = html.escape(str(matched.get("title") or "服务协议"))
     updated = html.escape(str(raw.get("login_agreement_updated_at") or ""))
     contact = html.escape(str(raw.get("contact_info") or ""))
@@ -814,7 +824,7 @@ async def list_email_templates() -> dict[str, Any]:
                 event=event,
                 subject=subject,
                 html_body=html_tpl,
-                site_name=str(raw_sys.get("site_name") or "猫影短剧"),
+                site_name=str(raw_sys.get("site_name") or "OraDeck"),
                 contact_info=str(raw_sys.get("contact_info") or "官方客服"),
             ),
         })
@@ -827,7 +837,7 @@ def render_email_template_content(
     subject: str,
     html_body: str,
     variables: dict[str, Any] | None = None,
-    site_name: str = "猫影短剧",
+    site_name: str = "OraDeck",
     contact_info: str = "官方客服",
 ) -> dict[str, str]:
     official = OFFICIAL_EMAIL_TEMPLATES.get(event)
@@ -924,7 +934,7 @@ def _smtp_connect_and_send(
     username = str(cfg.get("smtp_username") or "").strip()
     password = str(cfg.get("smtp_password") or "").strip()
     from_email = str(cfg.get("smtp_from_email") or username).strip()
-    from_name = str(cfg.get("smtp_from_name") or cfg.get("site_name") or "猫影短剧").strip()
+    from_name = str(cfg.get("smtp_from_name") or cfg.get("site_name") or "OraDeck").strip()
 
     if not host:
         raise ValueError("请先填写 SMTP 服务器主机地址")
@@ -985,7 +995,7 @@ async def send_templated_email(
         subject=subject_tpl,
         html_body=html_tpl,
         variables=variables,
-        site_name=str(raw.get("site_name") or "猫影短剧"),
+        site_name=str(raw.get("site_name") or "OraDeck"),
         contact_info=str(raw.get("contact_info") or "官方客服"),
     )
     try:

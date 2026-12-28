@@ -741,7 +741,7 @@ def protocol_options() -> dict[str, list[dict]]:
     labels = {
         ImageApiProtocol.video_tasks: "异步视频任务",
         ImageApiProtocol.guangying: "异步视频素材接口",
-        ImageApiProtocol.novelvids: "猫影开放平台",
+        ImageApiProtocol.novelvids: "模型开放平台",
         ImageApiProtocol.volcengine_ark: "火山方舟",
         ImageApiProtocol.unified_video: "通用视频接口",
         ImageApiProtocol.minimax: "MiniMax 官方",

@@ -180,7 +180,7 @@ async def generate_images(
         try:
             studio = studio_client(None, base_url=base_url, api_key=api_key)
             if not studio:
-                raise ImageGenerationError("本地猫影的平台密钥尚未配置", submission_uncertain=False)
+                raise ImageGenerationError("本地 OraDeck的平台密钥尚未配置", submission_uncertain=False)
             extra_body = {**extra_body, "image": [await studio.resolve(ref) for ref in refs]}
         except VideoProviderError as exc:
             raise ImageGenerationError(str(exc), submission_uncertain=False) from exc

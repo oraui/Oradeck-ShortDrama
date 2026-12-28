@@ -14,7 +14,7 @@ function Test-LocalApp {
 
 Set-Location -LiteralPath $projectRoot
 if ((Test-Path -LiteralPath $statePath) -and (Test-LocalApp)) {
-    Write-Host "NovelVids is already running: $workspaceUrl"
+    Write-Host "OraDeck is already running: $workspaceUrl"
     if (!$NoBrowser) { Start-Process $workspaceUrl }
     exit 0
 }
@@ -45,7 +45,7 @@ try {
     $deadline = (Get-Date).AddSeconds(90)
     do {
         if (Test-LocalApp) {
-            Write-Host "NovelVids is ready: $workspaceUrl"
+            Write-Host "OraDeck is ready: $workspaceUrl"
             Write-Host 'Login: admin / 123456'
             Write-Host "Import a novel: $workspaceUrl/#/create/short-drama"
             if (!$NoBrowser) { Start-Process $workspaceUrl }

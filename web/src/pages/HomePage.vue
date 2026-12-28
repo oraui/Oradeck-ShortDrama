@@ -27,7 +27,7 @@ import type { ImageGenerationModel, VideoGenerationModel, VideoReferenceMedia, S
 const route = useRoute(), router = useRouter(), auth = useAuthStore()
 const homeEyebrow = computed(() => {
   const custom = siteSettings.data?.site_short_name?.trim()
-  return custom ? tr('猫影 · 你的 AI 创作片场').replace(/^猫影/, custom) : tr('猫影 · 你的 AI 创作片场')
+  return custom ? tr('OraDeck · 你的 AI 创作片场').replace(/^OraDeck/, custom) : tr('OraDeck · 你的 AI 创作片场')
 })
 const taskType = ref<'video' | 'image'>('video')
 const mode = ref<'direct' | 'agent'>('direct')

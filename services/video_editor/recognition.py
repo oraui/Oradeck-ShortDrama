@@ -76,7 +76,7 @@ async def recognize_and_apply_subtitles(
             from services.oss.studio_client import MediaBytes, cat_api_base_url, studio_client
             media = studio_client(ctx.team_id, base_url=config.base_url, api_key=config.api_key)
             if media is None:
-                raise ValueError(msg("本地猫影的平台密钥尚未配置"))
+                raise ValueError(msg("本地 OraDeck的平台密钥尚未配置"))
             audio_ref = await media.resolve(MediaBytes(audio_bytes, "audio/mpeg"))
             client = VolcSeedAsrClient(api_key=config.api_key, cat_model=config.model,
                 cat_group_id=getattr(config, "group_id", None),

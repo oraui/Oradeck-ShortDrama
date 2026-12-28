@@ -55,7 +55,7 @@ class PublicMediaResolver:
                 self._resolved[source] = url
                 return url
             if platform:
-                raise VideoProviderError(localized_message('本地猫影的平台密钥尚未配置'))
+                raise VideoProviderError(localized_message('本地 OraDeck的平台密钥尚未配置'))
         if not local:
             return public_media_url(source)
         if not oss.enabled:

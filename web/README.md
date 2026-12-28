@@ -1,6 +1,6 @@
-# NovelVids Studio Frontend
+# OraDeck Studio Frontend
 
-Vue 3 + TypeScript frontend for NovelVids. The chapter creation workspace uses
+Vue 3 + TypeScript frontend for OraDeck. The chapter creation workspace uses
 Vue Flow and shares the interaction architecture of the Shengshi Media infinite
 canvas: pan/select modes, minimap, zoom controls, layered auto-layout, node
 selection tools, copy/paste, undo/redo, pinning, collapsing, markers, and

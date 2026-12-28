@@ -1,4 +1,4 @@
-"""Export one NovelVids skill as a portable directory, including its referenced rules."""
+"""Export one OraDeck skill as a portable directory, including its referenced rules."""
 
 import argparse
 import posixpath

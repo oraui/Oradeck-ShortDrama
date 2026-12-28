@@ -319,7 +319,7 @@ describe('ConfigPage 2-pane grouped matrix & grouped AppSelect', () => {
     const pollSpy = vi.spyOn(api, 'pollStudioPlatformAuth').mockResolvedValue({
       code: 0,
       message: '',
-      data: { status: 'connected', synced: 232, groups: 28, key_name: '猫影工作台（一键授权）' },
+      data: { status: 'connected', synced: 232, groups: 28, key_name: 'OraDeck 工作台（一键授权）' },
     })
     const openSpy = vi.spyOn(window, 'open')
     const redirectSpy = vi.spyOn(platformAuthNavigation, 'redirectTo').mockImplementation(() => {})
@@ -349,7 +349,7 @@ describe('ConfigPage 2-pane grouped matrix & grouped AppSelect', () => {
 
     expect(startSpy).toHaveBeenCalledOnce()
     expect(startSpy.mock.calls[0]?.[0]).toContain('#/settings')
-    expect(startSpy.mock.calls[0]?.[1]).toContain('猫影工作台')
+    expect(startSpy.mock.calls[0]?.[1]).toContain('OraDeck 工作台')
     expect(openSpy).not.toHaveBeenCalled()
     expect(redirectSpy).toHaveBeenCalledWith(
       'http://localhost:3100/authorize-studio?return_to=http%3A%2F%2Flocalhost%3A3000%2F%23%2Fsettings&session=sess-demo-12345',
@@ -583,7 +583,7 @@ describe('ConfigPage 2-pane grouped matrix & grouped AppSelect', () => {
             concurrency: 2,
             group_id: 43,
             group_key: 'grp-43',
-            group_name: '猫影福利分组',
+            group_name: 'OraDeck福利分组',
             group_multiplier: 0.05,
           },
         ],
@@ -596,7 +596,7 @@ describe('ConfigPage 2-pane grouped matrix & grouped AppSelect', () => {
 
     const navTexts = wrapper.findAll('.group-nav-item').map(btn => btn.text())
     expect(navTexts).toHaveLength(4) // 全部 + 3 groups
-    expect(navTexts[1]).toContain('猫影福利分组')
+    expect(navTexts[1]).toContain('OraDeck福利分组')
     expect(navTexts[2]).toContain('官方直转高稳')
     expect(navTexts[3]).toContain('默认常规分组')
 

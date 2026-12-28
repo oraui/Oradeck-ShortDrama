@@ -2,7 +2,7 @@
 chcp 65001 >nul
 setlocal EnableExtensions
 
-title 猫影短剧 NovelVids - 本地一键启动
+title OraDeck - 本地一键启动
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
@@ -12,7 +12,7 @@ if "%NOVELVIDS_BACKEND_PORT%"=="" set "NOVELVIDS_BACKEND_PORT=9000"
 if "%NOVELVIDS_FRONTEND_PORT%"=="" set "NOVELVIDS_FRONTEND_PORT=3000"
 
 echo ========================================================
-echo   猫影短剧 · NovelVids 本地一键启动 (Windows)
+echo   OraDeck 本地一键启动 (Windows)
 echo ========================================================
 echo.
 
@@ -106,7 +106,7 @@ if not exist "%ROOT%\web\node_modules" (
     echo [3/4] 检测到前端依赖已就绪，跳过安装。
 )
 
-echo [4/4] 正在启动猫影工作台...
+echo [4/4] 正在启动OraDeck 工作台...
 echo.
 echo   前端访问地址：http://localhost:%NOVELVIDS_FRONTEND_PORT%
 echo   后端接口地址：http://127.0.0.1:%NOVELVIDS_BACKEND_PORT%
@@ -115,7 +115,7 @@ echo   提示：关闭本窗口与后端窗口即可停止服务。
 echo.
 
 set "NOVELVIDS_DEV_BACKEND=http://127.0.0.1:%NOVELVIDS_BACKEND_PORT%"
-start "NovelVids Backend (Port %NOVELVIDS_BACKEND_PORT%)" cmd /k "cd /d ""%ROOT%"" && chcp 65001 >nul && uv run uvicorn main:app --host 127.0.0.1 --port %NOVELVIDS_BACKEND_PORT%"
+start "OraDeck Backend (Port %NOVELVIDS_BACKEND_PORT%)" cmd /k "cd /d ""%ROOT%"" && chcp 65001 >nul && uv run uvicorn main:app --host 127.0.0.1 --port %NOVELVIDS_BACKEND_PORT%"
 
 rem 等待 3 秒后自动打开浏览器
 start "" cmd /c "timeout /t 3 /nobreak >nul && start """" http://localhost:%NOVELVIDS_FRONTEND_PORT%"

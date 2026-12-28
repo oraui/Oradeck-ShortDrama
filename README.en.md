@@ -1,10 +1,13 @@
 # OraDeck ShortDrama
 
-[简体中文](README.md) · [NovelVids upstream](https://github.com/Anning01/novelvids) · [MIT License](LICENSE)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="web/public/brand/oradeck-dark.png">
+  <img src="web/public/brand/oradeck-light.png" width="280" alt="OraDeck">
+</picture>
 
-OraDeck ShortDrama is an independently maintained version of NovelVids. It brings script adaptation, character and scene design, storyboarding, AI image and video generation, and editing into a single workspace.
+[Download ZIP](https://github.com/oraui/Oradeck-ShortDrama/archive/refs/heads/main.zip) · [简体中文](README.md) · [MIT License](LICENSE)
 
-![Short drama workspace](docs/images/screenshots/home.jpg)
+OraDeck brings script adaptation, character and scene design, storyboarding, AI image and video generation, and editing into a single workspace for short-drama creators.
 
 ## What you can do
 
@@ -13,7 +16,7 @@ OraDeck ShortDrama is an independently maintained version of NovelVids. It bring
 - Review blocking and shot direction on the storyboard or canvas, and generate reference images and video clips.
 - Edit clips, voices, music, and captions on a multitrack timeline. Refinement, remakes, and localization depend on the configured providers.
 
-This edition adds shot direction and continuity controls, character and costume reference handling, dialogue timing, and diagnostics for some video submission and recovery cases. Available generation features vary by model and provider.
+The workspace provides shot direction and continuity controls, character and costume reference handling, dialogue timing, and diagnostics for some video submission and recovery cases. Available generation features vary by model and provider.
 
 ## Quick start
 
@@ -33,7 +36,7 @@ You can also download and extract the project from **Code → Download ZIP** on 
 
 The launcher creates `.env` from `.env.example` and installs dependencies. Open `http://localhost:3000`. The initial local administrator login is `admin` / `123456`. To choose your own credentials, set `SUPER_ADMIN_USERNAME` and `SUPER_ADMIN_PASSWORD` in `.env` before the first start.
 
-Open **Model Configuration** and connect your provider or authorize CatAPI. Create a short-drama project by uploading a document or pasting text. Review episodes, characters, and locations before generating storyboard assets and clips.
+Open **Model Configuration** and connect your provider. Create a short-drama project by uploading a document or pasting text. Review episodes, characters, and locations before generating storyboard assets and clips.
 
 ## Docker self-hosting
 
@@ -51,6 +54,8 @@ Use `Copy-Item .env.example .env` in Windows PowerShell. Open `http://localhost:
 
 Back up `data/` for the database and exports, `media/` for project assets, and `.env` for runtime settings. Update a Git checkout with `git pull --ff-only`. Restart with the regular launcher or rebuild with `docker compose up -d --build`. For a native installation, run `npm ci` in `web/` if the npm lockfile changed. When video export fails, check `ffmpeg -version` and `ffprobe -version`.
 
+If you downloaded the ZIP, extract the new version to a fresh directory and restore your backed-up data and configuration. This repository publishes source snapshots on `main` for Git and ZIP updates.
+
 ## Development
 
 The backend uses FastAPI. The frontend in `web/` uses Vue 3, TypeScript, and Vite. Prompt and skill packages live in `prompts/`.
@@ -63,10 +68,8 @@ npm --prefix web test
 npm --prefix web run build
 ```
 
-Include your operating system, launch method, commit, reproduction steps, and redacted logs when reporting an issue with this edition. [Open an issue](https://github.com/oraui/Oradeck-ShortDrama/issues/new)
+Include your operating system, launch method, commit, reproduction steps, and redacted logs when reporting an issue with OraDeck. [Open an issue](https://github.com/oraui/Oradeck-ShortDrama/issues/new)
 
-## Upstream and license
+## License
 
-Based on [NovelVids](https://github.com/Anning01/novelvids) by Anning01 and the NovelVids contributors. This repository publishes tested source snapshots to `main`. See the [upstream README](https://github.com/Anning01/novelvids#readme) for original tutorials and demonstrations.
-
-Licensed under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for third-party notices and terms. Use stories, likenesses, recordings, music, and video that you are authorized to process and distribute.
+Licensed under the [MIT License](LICENSE). Copyright and third-party notices are in [NOTICE.md](NOTICE.md). Use stories, likenesses, recordings, music, and video that you are authorized to process and distribute.

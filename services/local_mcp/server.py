@@ -114,7 +114,7 @@ async def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-root', type=Path, required=True, help='Only read/write package directories beneath this root')
-    parser.add_argument('--app-url', default='http://localhost:3000', help='Browser URL of the local NovelVids frontend')
+    parser.add_argument('--app-url', default='http://localhost:3000', help='Browser URL of the local OraDeck frontend')
     args = parser.parse_args()
     logging.basicConfig(stream=sys.stderr, level=logging.WARNING)
     try:

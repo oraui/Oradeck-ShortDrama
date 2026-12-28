@@ -72,9 +72,9 @@ def test_email_template_renderer_escapes_html_and_blocks_unsafe_urls():
             "recipient_name": "<script>alert(1)</script>",
             "reset_url": "javascript:alert(1)",
         },
-        site_name="猫影短剧",
+        site_name="OraDeck",
     )
-    assert rendered["subject"] == "【猫影短剧】密码重置"
+    assert rendered["subject"] == "【OraDeck】密码重置"
     assert "<script>" not in rendered["html"]
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in rendered["html"]
     assert 'href="#"' in rendered["html"]

@@ -239,7 +239,7 @@ it('opens platform connection and account in dialogs outside the model layout', 
     await flushPromises()
     const form = document.body.querySelector<HTMLFormElement>('.platform-connection')!
     const help = form.querySelector('#studio-platform-key-help')!
-    expect(help.textContent).toContain('猫影工作台')
+    expect(help.textContent).toContain('OraDeck 工作台')
     expect(help.querySelector('a')?.getAttribute('href')).toBe('https://platform.example/#/platform/keys')
     const key = form.querySelector('input')!
     expect(key.getAttribute('aria-describedby')).toBe(help.id)
@@ -985,7 +985,7 @@ it.each(['light', 'dark'])('配置视频协议，保留编辑值并显示加载�
     video: { seedance_2: ['480p', '720p', '1080p', '4k'] },
     video_protocols: { seedance_2: [
       { value: 'volcengine_ark', label: '火山方舟', resolutions: ['480p', '720p', '1080p', '4k'] },
-      { value: 'novelvids', label: '猫影开放平台', resolutions: ['480p', '720p', '1080p'] },
+      { value: 'novelvids', label: '模型开放平台', resolutions: ['480p', '720p', '1080p'] },
     ] },
   } } as never)
   vi.spyOn(api, 'configs').mockResolvedValue({ data: { items: [] } } as never)
@@ -1003,11 +1003,11 @@ it.each(['light', 'dark'])('配置视频协议，保留编辑值并显示加载�
   await flushPromises()
   const menu = document.querySelector<HTMLElement>('[role="listbox"][aria-label="视频接口协议"]')!
   expect(menu).not.toBeNull()
-  const option = [...menu.querySelectorAll<HTMLButtonElement>('[role="option"]')].find(item => item.textContent?.trim() === '猫影开放平台')!
+  const option = [...menu.querySelectorAll<HTMLButtonElement>('[role="option"]')].find(item => item.textContent?.trim() === '模型开放平台')!
   option.dispatchEvent(new MouseEvent('mouseenter'))
   option.click()
   await flushPromises()
-  expect(protocol.text()).toBe('猫影开放平台')
+  expect(protocol.text()).toBe('模型开放平台')
   expect(wrapper.text()).not.toContain('4k')
   expect(wrapper.text()).not.toMatch(/通用视频接口/i)
   expect(wrapper.get<HTMLInputElement>('input[name="model-service-base-url"]').element.value).toBe('')
@@ -1032,7 +1032,7 @@ it.each(['light', 'dark'])('配置视频协议，保留编辑值并显示加载�
   await flushPromises()
   expect(wrapper.find('form.model-modal').exists()).toBe(false)
   await wrapper.get('[aria-label="编辑配置"]').trigger('click')
-  expect(wrapper.get('button[aria-label="视频接口协议"]').text()).toBe('猫影开放平台')
+  expect(wrapper.get('button[aria-label="视频接口协议"]').text()).toBe('模型开放平台')
   expect(wrapper.get<HTMLInputElement>('input[name="model-service-base-url"]').element.value).toBe('https://video.example.test/v1')
   await wrapper.get('form.model-modal').trigger('submit')
   await flushPromises()

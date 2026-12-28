@@ -40,7 +40,7 @@ class PlatformMediaMessages:
                 continue
 
             if self.media_client is None:
-                raise VideoProviderError("本地猫影的平台密钥尚未配置")
+                raise VideoProviderError("本地 OraDeck的平台密钥尚未配置")
             url = await self.media_client.resolve(source)
             metadata = dict(item.vendor_metadata or {})
             metadata.pop("url", None)

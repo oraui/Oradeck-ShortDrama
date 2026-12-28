@@ -10,4 +10,4 @@ if (Test-Path -LiteralPath $statePath) {
     }
     Remove-Item -LiteralPath $statePath
 }
-Write-Host 'NovelVids stopped. Your projects remain in data and media.'
+Write-Host 'OraDeck stopped. Your projects remain in data and media.'

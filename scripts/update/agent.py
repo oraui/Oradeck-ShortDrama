@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1]).resolve() if __name__ == "__main__" else Path.cwd()
 RUNTIME = Path("/run/novelvids-update")
 STATE = Path(os.environ.get("NOVELVIDS_UPDATE_STATE", "/var/lib/novelvids-update"))
-REPO = "Anning01/novelvids"
+REPO = "oraui/Oradeck-ShortDrama"
 TAG = re.compile(r"v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})")
 LOCK = threading.Lock()
 
