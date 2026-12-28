@@ -1,0 +1,120 @@
+{
+  "zh": {
+    "image": "绘制这一生成段的简约黑白线稿故事版。依据下方镜内时间轴选择关键构图，把所有画格按发生顺序排进同一张图，固定三行三列九格，从左到右、从上到下阅读。白底细黑线、清楚的格框、简练的轮廓和表情，每格是一台摄影机所见的一个瞬间。保持人物位置、造型、视线、道具状态和机位轴线连续；移动或换手时交代前后落点。台词里的名字和画外声源不自动入画。按本镜实际可见的主体画人和动物，地点名称只决定环境；每个内部机位的景别要在对应画格里清楚可辨。按本镜原时间轴分配九格；连续动作在相邻格保留构图，用手与物体的接触、视线、嘴型或呼吸表现中间变化。静默可持镜，不为凑格添加剧情或切镜。发言人开口，听者反应，内心独白闭口。画内不写对白。",
+    "video": "已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+    "model_binding": {
+      "sd25-pe": {
+        "line": "{image} 已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+        "headings": [
+          "【参考素材职责】",
+          "【参考素材】",
+          "[Reference Materials]"
+        ],
+        "image_format": "@图片{}"
+      },
+      "sd2-pe": {
+        "line": "{image} 已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+        "headings": [
+          "【参考素材职责】",
+          "【参考素材】",
+          "[Reference Materials]"
+        ],
+        "image_format": "@图片{}"
+      },
+      "h3-prompt-writing": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "subject_definitions:",
+          "integrated_multimodal_description:"
+        ],
+        "image_format": "<Picture {}>"
+      },
+      "wan3-pe": {
+        "line": "{image} 已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+        "headings": [
+          "[Core Task]",
+          "【核心任务】",
+          "[核心任务]"
+        ],
+        "image_format": "图{}"
+      },
+      "grok-video-pe": {
+        "line": "{image} 已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+        "headings": [
+          "【参考素材职责】",
+          "[Reference Materials]"
+        ],
+        "image_format": "[图{}]"
+      },
+      "muse-video-pe": {
+        "line": "{image} 已确认故事板决定镜内构图、机位、运镜和切点。按画格顺序拍摄，相同构图持续持镜。原稿中的冲突机位失效。按剧本保留身份、站位、动作、发言人、台词原文及时间，承接前镜尾态。以成片风格输出全幅画面，去除格框与文字。",
+        "headings": [
+          "【参考素材职责】",
+          "[Reference Materials]"
+        ],
+        "image_format": "[图{}]"
+      }
+    },
+    "legacy_video": "故事版图片只作本段构图、站位和动作顺序参考。以本提示词中的时间轴、运镜、光线、声音和成片风格生成连续的全幅视频，线稿笔触、故事版格框与格下说明不进入成片。",
+    "legacy_h3": "{image} is the storyboard for shot composition, subject placement and action order. Render the shot in its specified final style."
+  },
+  "en": {
+    "image": "Draw a simple black-and-white line art storyboard for this video generation segment. Choose key compositions from the timed action below and arrange every panel on a single image in reading order. Use a fixed 3 by 3 grid of nine panels in row-major chronological order. Use white paper, thin black outlines, simple expressions and clear panel borders. Each panel shows one instant from the camera. Keep identity, screen direction, gaze, prop ownership and camera axis consistent. Show the start and end of important movement. Off-screen speakers and people merely mentioned stay off screen. Draw only the people and animals visible in this shot. A location name supplies the setting. Make each specified camera framing legible in its panels. Distribute the existing beats over nine panels. Hold framing across a continuous action; show contact, gaze, breathing and reactions without adding cuts or events. Show only the scripted speaker articulating, internal speech with closed lips. Do not letter the dialogue.",
+    "video": "Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+    "model_binding": {
+      "sd25-pe": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "【参考素材职责】",
+          "【参考素材】",
+          "[Reference Materials]"
+        ],
+        "image_format": "@图片{}"
+      },
+      "sd2-pe": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "【参考素材职责】",
+          "【参考素材】",
+          "[Reference Materials]"
+        ],
+        "image_format": "@图片{}"
+      },
+      "h3-prompt-writing": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "subject_definitions:",
+          "integrated_multimodal_description:"
+        ],
+        "image_format": "<Picture {}>"
+      },
+      "wan3-pe": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "[Core Task]",
+          "【核心任务】",
+          "[核心任务]"
+        ],
+        "image_format": "图{}"
+      },
+      "grok-video-pe": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "【参考素材职责】",
+          "[Reference Materials]"
+        ],
+        "image_format": "[图{}]"
+      },
+      "muse-video-pe": {
+        "line": "{image} Confirmed storyboard: follow its panels in order for framing, angles, camera movement and cuts. Hold matching compositions. This overrides camera notes in the draft. Keep scripted identities, positions, actions, speakers, words, timing and boundary continuity. Render full frames in the final style without grid or captions.",
+        "headings": [
+          "【参考素材职责】",
+          "[Reference Materials]"
+        ],
+        "image_format": "[图{}]"
+      }
+    },
+    "legacy_video": "Use the storyboard image to guide framing, blocking and action order. Render continuous full-frame video using the timing, camera motion, lighting, sound and final visual style in this prompt. Keep the planning linework, panel borders and panel notes out of the finished footage.",
+    "legacy_h3": "{image} is the storyboard for shot composition, subject placement and action order. Render the shot in its specified final style."
+  }
+}
